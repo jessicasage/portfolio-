@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jessica Sage portfolio</title>
+<meta name="claude:search" content="Portfolio site of Jessica Sage, design and fashion digital communication graduate. A home menu of seven sliding colour panels opens About, Fashion Design, Strategy and Research, Personal Projects, Jewellery Design, Skills and Contacts, with photo galleries, slide carousels and a French/English switch. Bold grotesque type on black with pink, red-orange, lime, forest green and blue blocks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Hanken+Grotesk:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a black base; the home screen is seven full-height colour panels that slide open sideways; each section opens on one flat colour block with a huge title, then content on black. Single theme by choice. */
+:root{
+  --ink:#0c0b0b; --ink2:#0c0b0b; --paper:#f3ede3; --pink:#f1c6da; --red:#dc5731; --lime:#d3f178; --forest:#1d4a35; --blue:#2c56e8; --sky:#9db2ff;
+  --line:rgba(243,237,227,.18);
+  --display:"Bricolage Grotesque","Arial Black","Helvetica Neue",Arial,sans-serif;
+  --body:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;
+  color-scheme:dark;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--ink);color:var(--paper);font:400 17px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+html[data-lang="en"] .fr,html[data-lang="fr"] .en{display:none!important}
+.view{display:none}
+.view.on{display:block}
+
+/* ---- home */
+#v-home.on{display:flex;flex-direction:column;height:100%}
+.top,.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 18px;font:700 13px/1 var(--display);letter-spacing:.09em;text-transform:uppercase}
+.top i{font-style:normal;opacity:.55;margin-left:.6em}
+.lang{background:none;border:1.5px solid currentColor;border-radius:99px;padding:6px 12px;font:700 12px/1 var(--display);letter-spacing:.09em}
+.lang:hover{background:var(--paper);color:var(--ink)}
+.panels{flex:1;min-height:0;display:flex}
+.panel{flex:1 1 0;min-width:0;position:relative;overflow:hidden;background:var(--bg);color:var(--fg);text-decoration:none;transition:flex-grow .7s cubic-bezier(.7,0,.2,1)}
+.panel[href="#contacts"]{box-shadow:inset 1.5px 0 0 var(--line)}
+.panel .num{position:absolute;top:16px;left:16px;font:700 14px/1 var(--display);letter-spacing:.06em}
+.panel .lab{position:absolute;left:6px;bottom:16px;writing-mode:vertical-rl;transform:rotate(180deg);font:800 clamp(22px,5.6vh,8.5vw)/.86 var(--display);letter-spacing:-.03em;text-transform:uppercase;white-space:nowrap}
+.panel .peek{position:absolute;right:18px;top:52px;bottom:18px;width:min(30vw,420px);display:flex;flex-direction:column;justify-content:flex-end;gap:12px;opacity:0;transform:translateX(40%);transition:opacity .45s .15s,transform .7s cubic-bezier(.7,0,.2,1);pointer-events:none}
+.panel .peek img{width:100%;min-height:0;flex:1;object-fit:cover}
+.panel .tag{font:700 clamp(16px,1.6vw,22px)/1.15 var(--display)}
+@media (hover:hover) and (min-width:761px){
+  .panel:hover,.panel:focus-visible{flex-grow:4.6}
+  .panel:hover .peek,.panel:focus-visible .peek{opacity:1;transform:none}
+}
+@media (max-width:760px){
+  .panels{flex-direction:column}
+  .panel .lab{writing-mode:horizontal-tb;transform:none;left:52px;right:12px;top:50%;bottom:auto;translate:0 -50%;font-size:clamp(22px,7.4vw,44px);white-space:normal}
+  .panel .num{top:50%;translate:0 -50%}
+  .panel .peek{display:none}
+  .panel:active{flex-grow:1.5}
+}
+
+/* ---- section chrome */
+.bar{position:sticky;top:0;z-index:5;background:var(--ink);border-bottom:1px solid var(--line)}
+.bar a{text-decoration:none}
+.bar a:hover{color:var(--acc)}
+.bar .here{opacity:.6}
+.bar .r{display:flex;align-items:center;gap:14px}
+@media (max-width:560px){.bar .here{display:none}}
+.hero{background:var(--bg);color:var(--fg);padding:clamp(20px,4vw,48px) 18px clamp(14px,2.4vw,28px);animation:slide .6s cubic-bezier(.2,.7,.2,1)}
+@keyframes slide{from{transform:translateX(-5%)}to{transform:none}}
+.hero .num{font:700 14px/1 var(--display);letter-spacing:.06em}
+.hero h1{margin:.12em 0 0;font:800 clamp(46px,12.5vw,190px)/.82 var(--display);letter-spacing:-.045em;text-transform:uppercase;overflow-wrap:anywhere}
+.wrap{max-width:1360px;margin:0 auto;padding:0 18px}
+.next{display:block;background:var(--nbg);color:var(--nfg);text-decoration:none;padding:26px 18px 30px;font:800 clamp(30px,7vw,96px)/.9 var(--display);letter-spacing:-.04em;text-transform:uppercase;box-shadow:inset 0 1px 0 var(--line)}
+.next small{display:block;font:700 13px/1 var(--display);letter-spacing:.09em;margin-bottom:10px}
+.next:hover{padding-left:34px}
+.next{transition:padding-left .35s}
+
+/* ---- projects */
+.proj{padding:clamp(34px,5.5vw,76px) 0}
+.proj+.proj{border-top:1px solid var(--line)}
+.proj h2{margin:0 0 4px;font:800 clamp(30px,4.6vw,62px)/.94 var(--display);letter-spacing:-.035em;text-transform:uppercase;color:var(--acc);text-wrap:balance}
+.meta,.kind,.cap,.soon,figcaption{font:600 12px/1.4 var(--display);letter-spacing:.09em;text-transform:uppercase}
+.meta{margin:0 0 10px;opacity:.65}
+.kind{margin:6px 0 18px}
+.cap,figcaption{margin:8px 0 0;opacity:.7}
+.soon{display:inline-block;margin-top:14px;padding:7px 12px;border:1.5px solid var(--acc);color:var(--acc);border-radius:99px}
+.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(22px,4vw,60px);align-items:start}
+.cols.s{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
+@media (max-width:880px){.cols,.cols.s{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:881px){.txt{position:sticky;top:64px}}
+.txt p{max-width:60ch;margin:0 0 1em}
+.txt h2+p{margin-top:18px}
+.credits{font-size:14.5px;font-style:italic;opacity:.8}
+.z{cursor:zoom-in}
+.grid{columns:2;column-gap:10px}
+.grid img{width:100%;margin:0 0 10px;break-inside:avoid}
+@media (min-width:1100px){.grid.g3{columns:3}}
+.strip{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin-top:22px}
+.strip img{width:100%;aspect-ratio:3/4;object-fit:contain;background:#fff}
+@media (max-width:700px){.strip{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.video{display:block;position:relative;margin-top:clamp(22px,4vw,48px);text-decoration:none;max-width:860px}
+.video img{width:100%}
+.video .play{position:absolute;left:12px;bottom:12px;background:var(--red);color:var(--ink);padding:9px 14px;border-radius:99px;font:700 13px/1.2 var(--display);letter-spacing:.04em}
+.video:hover .play{background:var(--paper)}
+.wide{margin-top:22px}
+.wide img{width:100%}
+.duo,.quad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.quad{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:22px;align-items:end}
+@media (max-width:900px){.quad{grid-template-columns:repeat(2,minmax(0,1fr))}}
+figure{margin:0}
+.duo img,.quad img{width:100%}
+.solo{background:#fff}
+.solo img{width:100%;max-width:560px;margin:0 auto}
+.narrow{max-width:1000px}
+.med>img{width:100%}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:520px;margin-top:22px}
+
+/* ---- carousel */
+.rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:#000;border:1px solid var(--line)}
+.rail::-webkit-scrollbar{display:none}
+.rail figure{flex:0 0 100%;min-width:0;scroll-snap-align:start}
+.rail img{width:100%;aspect-ratio:16/9;object-fit:contain}
+.ctl{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.ctl button{width:48px;height:40px;background:none;border:1.5px solid var(--paper);font-size:18px;line-height:1}
+.ctl button:hover{background:var(--acc);border-color:var(--acc);color:var(--ink)}
+.ct{font:700 13px/1 var(--display);letter-spacing:.09em;font-variant-numeric:tabular-nums}
+
+/* ---- about */
+.state{padding:clamp(34px,6vw,90px) 0;text-align:center}
+.state p{margin:0 auto .9em;max-width:20ch;font:700 clamp(30px,6.2vw,92px)/.98 var(--display);letter-spacing:-.035em;text-wrap:balance}
+.state p:nth-of-type(n+3){max-width:24ch}
+.state .face{width:clamp(88px,11vw,150px);aspect-ratio:1;object-fit:cover;object-position:50% 22%;border-radius:50%;margin:0 auto clamp(18px,3vw,40px);border:3px solid var(--pink)}
+.state .sig{color:var(--pink)}
+
+/* ---- contacts */
+.links{padding:clamp(30px,6vw,80px) 0 10px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.links a{text-decoration:none;font:800 clamp(52px,13vw,170px)/.92 var(--display);letter-spacing:-.045em}
+.links a:nth-child(1):hover{color:var(--pink)}.links a:nth-child(2):hover{color:var(--red)}.links a:nth-child(3):hover{color:var(--lime)}.links a:nth-child(4):hover{color:var(--sky)}
+.links small{display:block;font:600 14px/1.2 var(--body);letter-spacing:.02em;margin:6px 0 14px;opacity:.75}
+.qr{width:132px;margin:26px auto 60px;text-align:center}
+.qr img{border:6px solid #fff}
+
+/* ---- lightbox */
+.lb{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.93);display:none;align-items:center;justify-content:center;padding:14px;cursor:zoom-out}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:100%;object-fit:contain}
+.lb button{position:absolute;top:10px;right:14px;background:none;border:0;font-size:34px;line-height:1}
+
+/* ---- placeholders and hard skills */
+.ph{background:var(--red);color:var(--ink);display:flex;align-items:flex-end;min-height:200px;padding:12px;font:700 13px/1.25 var(--display);letter-spacing:.06em;text-transform:uppercase;break-inside:avoid}
+.ph.band{min-height:110px;margin-top:14px}
+.ph.tall{aspect-ratio:3/4;margin-bottom:10px}
+.duo .ph{min-height:0;aspect-ratio:1}
+.skill{padding:clamp(22px,3.4vw,44px) 0}
+.skill .txt{position:static}
+.skill h2{font-size:clamp(28px,3.8vw,52px)}
+.shots{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.shots img{height:clamp(150px,19vw,250px);width:auto;max-width:100%;object-fit:contain}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:16px 0 0}
+.chips li{border:1.5px solid var(--paper);border-radius:99px;padding:8px 14px;font:700 14px/1 var(--display);letter-spacing:.04em}
+.subs{display:grid;gap:clamp(22px,3vw,40px)}
+.subs h3{margin:0;font:800 clamp(20px,2.2vw,30px)/1 var(--display);letter-spacing:-.02em;text-transform:uppercase;color:var(--pink)}
+.subs .kind{margin:6px 0 12px}
+.ph.sq{width:clamp(150px,19vw,250px);aspect-ratio:1;min-height:0}
+
+/* ---- hard skills mosaic: each band is one justified row, colour tile + images, no gaps */
+.mosaic{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:clamp(18px,2.4vw,30px) 0 clamp(40px,6vw,80px)}
+.sk{display:flex;gap:6px;width:100%;aspect-ratio:var(--ar);overflow:hidden}
+.sk>*{flex:1 1 0;min-width:0;min-height:0}
+.sk img{object-fit:cover;height:100%;width:0;max-width:none}
+.sk img.fit{object-fit:contain;background:#fff}
+.sk .tile{background:var(--c);color:var(--k);padding:clamp(10px,1.4vw,18px);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.sk .tile h2{margin:0;font:800 clamp(18px,2.55vw,44px)/.92 var(--display);letter-spacing:-.04em;text-transform:uppercase}
+.sk .tile p{margin:0;font:700 clamp(10px,1vw,13px)/1.3 var(--display);letter-spacing:.07em;text-transform:uppercase}
+.sk .ph{min-height:0;aspect-ratio:auto;width:auto}
+@media (max-width:700px){
+  .sk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));aspect-ratio:auto}
+  .sk .tile{grid-column:1/-1;order:-1;min-height:96px;gap:14px}
+  .sk .tile h2{font-size:30px}
+  .sk img{width:100%;height:100%;aspect-ratio:1}
+  .sk img:only-of-type{grid-column:1/-1;aspect-ratio:auto;height:auto}
+  .sk .ph{grid-column:1/-1;min-height:120px}
+}
+
+/* ---- sub-menu (hamburger under Home) */
+.bar .l{display:flex;flex-direction:column;align-items:flex-start;gap:9px}
+.burger{width:30px;height:20px;padding:0;background:none;border:0;display:flex;flex-direction:column;justify-content:space-between}
+.burger i{display:block;height:3px;width:100%;background:var(--paper);transition:transform .25s,opacity .2s}
+.burger:hover i{background:var(--acc)}
+.burger[aria-expanded="true"] i:nth-child(1){transform:translateY(8.5px) rotate(45deg)}
+.burger[aria-expanded="true"] i:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] i:nth-child(3){transform:translateY(-8.5px) rotate(-45deg)}
+.sub{position:absolute;left:0;top:100%;display:none;min-width:min(340px,100%);max-height:calc(100vh - 80px);overflow:auto;background:var(--ink);border:1px solid var(--line);border-left:0;padding:6px 0}
+.sub.on{display:block}
+.sub a{display:block;padding:9px 18px;font:800 21px/1.05 var(--display);letter-spacing:-.02em;text-transform:uppercase;text-decoration:none}
+.sub a:hover,.sub a:focus-visible,.sub a.cur{background:var(--bg);color:var(--fg)}
+.sub button{display:block;width:100%;text-align:left;background:none;border:0;padding:7px 18px 7px 34px;font:700 13px/1.2 var(--display);letter-spacing:.06em;text-transform:uppercase}
+.sub button:hover,.sub button:focus-visible{color:var(--acc);text-decoration:underline}
+.proj,.sk{scroll-margin-top:84px}
+.sub .kids{display:none;padding-bottom:6px}
+.sub .grp:hover .kids,.sub .grp:focus-within .kids{display:block}
+@media (hover:none){.sub .grp .cur+.kids{display:block}}
+.shotcol .credits{margin:6px 0 0}
+.duo .solo{display:flex;align-items:center;aspect-ratio:1}
+
+</style>
+</head>
+<body>
+<div class="view on" id="v-home">
+<div class="top"><span>Jessica Sage <i>Portfolio</i></span><button type="button" class="lang" aria-label="Changer de langue / Switch language"><span class="en">FR</span><span class="fr">EN</span></button></div>
+<nav class="panels" aria-label="Menu"><a class="panel" href="#about" style="--bg:var(--pink);--fg:var(--red)"><span class="num">01</span><span class="lab"><span class="en">About</span><span class="fr">À propos</span></span><span class="peek"><img class="" src="img/ab01.jpg" width="998" height="1500" alt=""><span class="tag"><span class="en">A mix of creativity and strategy.</span><span class="fr">Un mélange de créativité et de stratégie.</span></span></span></a><a class="panel" href="#fashion" style="--bg:var(--red);--fg:var(--pink)"><span class="num">02</span><span class="lab"><span class="en">Fashion Design</span><span class="fr">Fashion Design</span></span><span class="peek"><img class="" src="img/co01.jpg" width="1200" height="1500" alt=""><span class="tag"><span class="en">Collection, pre-collection and In The Zone.</span><span class="fr">Collection, pré-collection et In The Zone.</span></span></span></a><a class="panel" href="#strategy" style="--bg:var(--lime);--fg:var(--forest)"><span class="num">03</span><span class="lab"><span class="en">Strategy &amp; Research</span><span class="fr">Stratégie &amp; Recherche</span></span><span class="peek"><img class="" src="img/fe01.jpg" width="1600" height="901" alt=""><span class="tag"><span class="en">Campaigns, benchmarks and research projects.</span><span class="fr">Campagnes, benchmarks et projets de recherche.</span></span></span></a><a class="panel" href="#jewellery" style="--bg:var(--forest);--fg:var(--pink)"><span class="num">04</span><span class="lab"><span class="en">Jewellery Design</span><span class="fr">Bijoux</span></span><span class="peek"><img class="" src="img/jw01.jpg" width="1254" height="1254" alt=""><span class="tag"><span class="en">Rings made with the lost-wax technique.</span><span class="fr">Des bagues réalisées à la cire perdue.</span></span></span></a><a class="panel" href="#skills" style="--bg:var(--paper);--fg:var(--blue)"><span class="num">05</span><span class="lab"><span class="en">Hard skills</span><span class="fr">Hard skills</span></span><span class="peek"><img class="" src="img/sk01.jpg" width="848" height="1168" alt=""><span class="tag"><span class="en">Illustrator, 3D printing, Figma, knitting and more.</span><span class="fr">Illustrator, impression 3D, Figma, tricot et plus.</span></span></span></a><a class="panel" href="#personal" style="--bg:var(--blue);--fg:var(--lime)"><span class="num">06</span><span class="lab"><span class="en">Personal Projects</span><span class="fr">Projets personnels</span></span><span class="peek"><img class="" src="img/pp01.jpg" width="1086" height="1448" alt=""><span class="tag"><span class="en">Objects and posters made for home and friends.</span><span class="fr">Objets et affiches pour la maison et les amis.</span></span></span></a><a class="panel" href="#contacts" style="--bg:var(--ink2);--fg:var(--paper)"><span class="num">07</span><span class="lab"><span class="en">Contacts</span><span class="fr">Contacts</span></span><span class="peek"><span class="tag"><span class="en">CV, LinkedIn, mail, phone.</span><span class="fr">CV, LinkedIn, mail, téléphone.</span></span></span></a></nav>
+</div>
+
+<section class="view" id="v-about" style="--bg:var(--pink);--fg:var(--red);--acc:var(--pink)">
+<div class="bar"><span class="l"><a href="#home">Home</a></span><span class="here"><span class="en">About</span><span class="fr">À propos</span></span><span class="r"><button type="button" class="lang" aria-label="Changer de langue / Switch language"><span class="en">FR</span><span class="fr">EN</span></button><a href="#contacts">Contact</a></span></div>
+<header class="hero"><span class="num">01</span><h1><span class="en">About</span><span class="fr">À propos</span></h1></header>
+<div class="wrap"><div class="state">
+<p><span class="en">hey, it's me :)</span><span class="fr">hey, c'est moi :)</span></p>
+<img class="z face" src="img/ab01.jpg" width="998" height="1500" alt="Portrait of Jessica Sage">
+<p><span class="en">a nice mixture of creativity and strategy.</span><span class="fr">un joli mélange de créativité et de stratégie.</span></p>
+<p><span class="en">i'm a design and fashion digital communication graduate.</span><span class="fr">je suis diplômée en design et en communication digitale de la mode.</span></p>
+<p><span class="en">i love understanding the world through art and design, pop culture, the internet, and digital spaces.</span><span class="fr">j'aime comprendre le monde à travers l'art et le design, la pop culture, internet et les espaces numériques.</span></p>
+<p><span class="en">i also love connecting the dots between politics, trends, and culture shifts.</span><span class="fr">j'aime aussi relier les points entre politique, tendances et évolutions culturelles.</span></p>
+<p><span class="en">i'm always curious to learn new physical and digital tools to bring ideas to life the way i imagine them.</span><span class="fr">je suis toujours curieuse d'apprendre de nouveaux outils, physiques et numériques, pour donner vie aux idées telles que je les imagine.</span></p>
+<p><span class="en">hopefully we'll meet soon,</span><span class="fr">j'espère qu'on se rencontrera bientôt,</span></p>
+<p><span class="en">have fun!</span><span class="fr">amuse-toi bien !</span></p>
+<p class="sig">Jessica</p>
+</div></div>
+<a class="next" href="#fashion" style="--nbg:var(--red);--nfg:var(--pink)"><small><span class="en">Next</span><span class="fr">Suite</span></small><span class="en">Fashion Design</span><span class="fr">Fashion Design</span> &rarr;</a>
+</section>
+<section class="view" id="v-fashion" style="--bg:var(--red);--fg:var(--pink);--acc:var(--red)">
+<div class="bar"><span class="l"><a href="#home">Home</a></span><span class="here"><span class="en">Fashion Design</span><span class="fr">Fashion Design</span></span><span class="r"><button type="button" class="lang" aria-label="Changer de langue / Switch language"><span class="en">FR</span><span class="fr">EN</span></button><a href="#contacts">Contact</a></span></div>
+<header class="hero"><span class="num">02</span><h1><span class="en">Fashion Design</span><span class="fr">Fashion Design</span></h1></header>
+<div class="wrap">
+<article class="proj"><div class="cols">
+<div class="txt"><p class="meta">2023 · HEAD – Genève</p>
+<h2><span class="en">“Like a Shadow in my Sheets”</span><span class="fr">« Comme une ombre dans mes draps »</span></h2><p class="kind">Collection</p>
+<p class="en">This collection, which I titled “Like a Shadow in my Sheets,” is inspired by my experience with sleep paralysis.</p><p class="en">Because of their nature, these episodes and hallucinations are difficult to explain and fully convey. That is why I wanted to visually represent the emotions and sensations I experienced during these episodes.</p><p class="en">In this project, I explored various materials and techniques, including creating latex textures, machine knitting, sewing, and 3D printing.</p><p class="en">I also developed the styling, handled the artistic direction, carried out the photoshoot, and designed the set in order to achieve a cohesive and immersive final result.</p><p class="fr">Cette collection, que j’ai intitulée « Comme une ombre dans mes draps », s’inspire de mon expérience de la paralysie du sommeil.</p><p class="fr">En raison de leur nature, ces épisodes et hallucinations sont difficiles à expliquer et à exprimer dans leur globalité. C’est pourquoi j’ai voulu représenter visuellement les émotions et sensations que j’ai ressenties durant ces épisodes.</p><p class="fr">J’y ai exploré différentes matières et techniques : la création de textures en latex, le tricot machine, la couture ainsi que l’impression 3D.</p><p class="fr">J’ai également conçu le styling, assuré la direction artistique, réalisé le shooting et imaginé le set design, afin d’obtenir un rendu cohérent et immersif.</p>
+</div>
+<div class="shotcol"><div class="grid"><img class="z" src="img/co01.jpg" width="1200" height="1500" alt="Like a Shadow in my Sheets, collection" loading="lazy"><img class="z" src="img/co02.jpg" width="1200" height="1500" alt="Like a Shadow in my Sheets, collection" loading="lazy"><img class="z" src="img/co03.jpg" width="1200" height="1500" alt="Like a Shadow in my Sheets, collection" loading="lazy"><img class="z" src="img/co04.jpg" width="1200" height="1500" alt="Like a Shadow in my Sheets, collection" loading="lazy"><img class="z" src="img/co05.jpg" width="1200" height="1500" alt="Like a Shadow in my Sheets, collection" loading="lazy"><img class="z" src="img/co06.jpg" width="1200" height="1500" alt="Like a Shadow in my Sheets, collection" loading="lazy"><img class="z" src="img/co07.jpg" width="1200" height="1500" alt="Like a Shadow in my Sheets, collection" loading="lazy"><img class="z" src="img/co08.jpg" width="1200" height="1500" alt="Like a Shadow in my Sheets, collection" loading="lazy"><img class="z" src="img/co09.jpg" width="1200" height="1500" alt="Like a Shadow in my Sheets, collection" loading="lazy"><img class="z" src="img/co10.jpg" width="1200" height="1500" alt="Like a Shadow in my Sheets, collection" loading="lazy"></div><p class="credits en">Pictures: Alizée Quinche<br>MUA: Juliette Maillard<br>Models: Chloé, Roxane, Eva, Mathilde and Prya</p><p class="credits fr">Photos : Alizée Quinche<br>Maquillage : Juliette Maillard<br>Mannequins : Chloé, Roxane, Eva, Mathilde et Prya</p></div>
+</div>
+<a class="video" href="https://www.youtube.com/watch?v=GeQISdVCEGo&amp;t=1706s" target="_blank" rel="noopener"><img class="" src="img/show.jpg" width="640" height="360" alt="HEAD – Genève fashion show" loading="lazy"><span class="play">&#9654; <span class="en">Watch the show on YouTube (starts at 28:26)</span><span class="fr">Voir le défilé sur YouTube (début à 28:26)</span></span></a>
+<p class="cap"><span class="en">2023, HEAD – Genève, Fashion Show</span><span class="fr">2023, HEAD – Genève, défilé</span></p>
+<div class="strip"><img class="z" src="img/cs01.jpg" width="783" height="800" alt="Collection sketch" loading="lazy"><img class="z" src="img/cs02.jpg" width="757" height="800" alt="Collection sketch" loading="lazy"><img class="z" src="img/cs03.jpg" width="771" height="800" alt="Collection sketch" loading="lazy"><img class="z" src="img/cs04.jpg" width="800" height="704" alt="Collection sketch" loading="lazy"><img class="z" src="img/cs05.jpg" width="764" height="800" alt="Collection sketch" loading="lazy"><img class="z" src="img/cs06.jpg" width="800" height="784" alt="Collection sketch" loading="lazy"><img class="z" src="img/cs07.jpg" width="800" height="800" alt="Collection sketch" loading="lazy"><img class="z" src="img/cs08.jpg" width="800" height="718" alt="Collection sketch" loading="lazy"></div>
+</article>
+
+<article class="proj"><div class="cols">
+<div class="txt"><h2><span class="en">“Like a Shadow in my Sheets”</span><span class="fr">« Comme une ombre dans mes draps »</span></h2><p class="kind"><span class="en">Pre-collection</span><span class="fr">Pré-collection</span></p>
+<p class="en">This pre-collection is inspired by my experiences with sleep paralysis and explores the boundary between reality and unreality. I played with proportions — such as an oversized hand becoming almost gigantic — as well as asymmetry, which became a central element throughout the design process to reinforce this feeling of distortion and disorientation.</p><p class="en">I also wanted to explore the idea of interior and exterior by blurring the outlines of certain pieces and combining more wearable garments with more conceptual silhouettes. The diversity of materials used further enhances this ambiguity, distorting the silhouette and altering the perception of the body itself.</p><p class="en">This pre-collection marks the beginning of my research for the final collection.</p><p class="fr">Cette pré-collection s’inspire de mes expériences de paralysie du sommeil et explore la frontière entre le réel et l’irréel. J’ai joué avec les proportions, comme une main devenant gigantesque, ainsi qu’avec l’asymétrie, présente tout au long de la conception, afin de renforcer cette sensation de décalage et de perte de repères.</p><p class="fr">J’ai également cherché à explorer la notion d’intérieur et d’extérieur, en brouillant les contours de certaines pièces et en mêlant vêtements plus usuels et silhouettes plus conceptuelles. La diversité des matières utilisées participe aussi à cette ambiguïté, en venant déformer la silhouette et troubler la perception du corps.</p><p class="fr">Cette pré-collection marque le début de mes recherches pour la collection finale.</p>
+</div>
+<div class="shotcol"><div class="grid"><img class="z" src="img/pc01.jpg" width="1117" height="1500" alt="Like a Shadow in my Sheets, pre-collection" loading="lazy"><img class="z" src="img/pc02.jpg" width="1119" height="1500" alt="Like a Shadow in my Sheets, pre-collection" loading="lazy"><img class="z" src="img/pc03.jpg" width="1122" height="1500" alt="Like a Shadow in my Sheets, pre-collection" loading="lazy"><img class="z" src="img/pc04.jpg" width="1127" height="1500" alt="Like a Shadow in my Sheets, pre-collection" loading="lazy"></div><p class="credits en">Pictures: Alizée Quinche<br>MUA: Juliette Maillard<br>Models: Eva, Tiago and Suzanna</p><p class="credits fr">Photos : Alizée Quinche<br>Maquillage : Juliette Maillard<br>Mannequins : Eva, Tiago et Suzanna</p></div>
+</div></article>
+
+<article class="proj"><div class="cols">
+<div class="txt"><p class="meta">2022</p><h2>In The Zone</h2>
+<p class="en">This project reinterprets 2000s pop culture through exaggerated proportion and texture. Drawing from low-rise silhouettes, fur effect, rhinestones, and hyper-feminine styling, it explores the fantasy of a dream wardrobe shaped in childhood and revisited from an adult perspective.</p><p class="en">The work creates a tension between body and garment using scale and distortion to question aspiration, nostalgia, and the way fashion constructs identity.</p><p class="en">In this way, the project becomes a reflection on growing up with the hyper-stylized imagery of the 2000s, and on the way fashion shapes desire, self-image, and performance.</p><p class="fr">Ce projet réinterprète l’esthétique pop des années 2000 à travers des jeux de proportions, de textures et de glamour. En s’inspirant des tailles basses, de l’effet fourrure, des strass et d’une féminité très performative, il explore le fantasme d’une garde-robe rêvée pendant l’enfance, puis revisitée à l’âge adulte.</p><p class="fr">Le travail crée une tension entre le corps et le vêtement, en utilisant les proportions et la distorsion pour questionner l’aspiration, la nostalgie et la manière dont la mode construit l’identité.</p><p class="fr">Le projet devient ainsi une réflexion sur le fait de grandir avec l’imagerie hyper-stylisée des années 2000, et sur la manière dont la mode façonne le désir, l’image de soi et la performance.</p>
+</div>
+<div class="shotcol"><div class="grid"><img class="z" src="img/iz01.jpg" width="1110" height="888" alt="In The Zone" loading="lazy"><img class="z" src="img/iz02.jpg" width="1496" height="1028" alt="In The Zone" loading="lazy"><img class="z" src="img/iz03.jpg" width="1500" height="1041" alt="In The Zone" loading="lazy"><img class="z" src="img/iz04.jpg" width="1500" height="1016" alt="In The Zone" loading="lazy"><img class="z" src="img/iz05.jpg" width="960" height="1500" alt="In The Zone" loading="lazy"></div><p class="credits en">Pictures: Cami<br>MUA: Clara Rouge<br>Models: Eva, Juliette and Nadia</p><p class="credits fr">Photos : Cami<br>Maquillage : Clara Rouge<br>Mannequins : Eva, Juliette et Nadia</p></div>
+</div>
+<div class="wide"><img class="z" src="img/iz06.jpg" width="1500" height="661" alt="In The Zone, drawings" loading="lazy"></div>
+<p class="cap"><span class="en">2022, Drawings – Illustrator</span><span class="fr">2022, dessins – Illustrator</span></p>
+</article></div>
+<a class="next" href="#strategy" style="--nbg:var(--lime);--nfg:var(--forest)"><small><span class="en">Next</span><span class="fr">Suite</span></small><span class="en">Strategy &amp; Research</span><span class="fr">Stratégie &amp; Recherche</span> &rarr;</a>
+</section>
+<section class="view" id="v-strategy" style="--bg:var(--lime);--fg:var(--forest);--acc:var(--lime)">
+<div class="bar"><span class="l"><a href="#home">Home</a></span><span class="here"><span class="en">Strategy &amp; Research</span><span class="fr">Stratégie &amp; Recherche</span></span><span class="r"><button type="button" class="lang" aria-label="Changer de langue / Switch language"><span class="en">FR</span><span class="fr">EN</span></button><a href="#contacts">Contact</a></span></div>
+<header class="hero"><span class="num">03</span><h1><span class="en">Strategy &amp; Research</span><span class="fr">Stratégie &amp; Recherche</span></h1></header>
+<div class="wrap"><article class="proj"><div class="cols s"><div class="txt"><h2>B-Wear</h2><p class="en">B-Wear started as a group project for a Master’s class focused on promoting sustainable fashion through digital tools. We created an app that helps consumers make more informed fashion choices by providing transparent information about materials, production, and sustainability, while also encouraging second-hand shopping to reduce waste and overproduction. The app also offered easy, personalized tutorials to help users make their clothes last longer or transform and repurpose them creatively.</p><p class="en">The project combined user interviews, academic research, and strategic communication. I developed the creative concept and designed the app’s online visual communication.</p><p class="fr">B-Wear est un projet de groupe réalisé dans le cadre d’un Master autour de la mode durable et des outils numériques. Nous avons créé une application qui aide les consommateurs à faire des choix vestimentaires plus responsables grâce à des informations transparentes sur les matériaux, la production et l’impact environnemental des vêtements, tout en encourageant l’achat de seconde main afin de limiter les déchets et la surproduction.</p><p class="fr">L’application propose également des tutoriels simples et personnalisés pour apprendre à entretenir ses vêtements, les faire durer plus longtemps ou encore les transformer et leur donner une seconde vie de manière créative.</p><p class="fr">Le projet mêle entretiens utilisateurs, recherches académiques et réflexion stratégique. J’ai réalisé la conception créative du projet ainsi que le design de la communication visuelle en ligne de l’application.</p></div><div class="med"><div class="car" data-n="9"><div class="rail" tabindex="0" aria-label="B-Wear"><figure><img class="z" src="img/bw01.jpg" width="1600" height="1526" alt="B-Wear, 1/9" loading="lazy"></figure><figure><img class="z" src="img/bw02.jpg" width="1600" height="902" alt="B-Wear, 2/9" loading="lazy"></figure><figure><img class="z" src="img/bw03.jpg" width="1600" height="901" alt="B-Wear, 3/9" loading="lazy"></figure><figure><img class="z" src="img/bw04.jpg" width="1600" height="901" alt="B-Wear, 4/9" loading="lazy"></figure><figure><img class="z" src="img/bw05.jpg" width="1600" height="902" alt="B-Wear, 5/9" loading="lazy"></figure><figure><img class="z" src="img/bw06.jpg" width="1600" height="888" alt="B-Wear, 6/9" loading="lazy"></figure><figure><img class="z" src="img/bw07.jpg" width="1600" height="902" alt="B-Wear, 7/9" loading="lazy"></figure><figure><img class="z" src="img/bw08.jpg" width="1600" height="902" alt="B-Wear, 8/9" loading="lazy"></figure><figure><img class="z" src="img/bw09.jpg" width="1600" height="902" alt="B-Wear, 9/9" loading="lazy"></figure></div><div class="ctl"><button type="button" class="pv" aria-label="Previous">&larr;</button><span class="ct">1 / 9</span><button type="button" class="nx" aria-label="Next">&rarr;</button></div></div><div class="phones"><img class="z" src="img/bwv1.jpg" width="480" height="946" alt="B-Wear app, repair screen" loading="lazy"><img class="z" src="img/bwv2.jpg" width="446" height="880" alt="B-Wear app, inspiration screen" loading="lazy"><img class="z" src="img/bwv3.jpg" width="418" height="828" alt="B-Wear app, inspiration screen" loading="lazy"></div>
+<div class="ph band"><span><span class="en">Missing: B-Wear videos (3)</span><span class="fr">Manquant : vidéos B-Wear (3)</span></span></div></div></div></article><article class="proj"><div class="cols s"><div class="txt"><h2><span class="en">The representation of gender roles in teen movies</span><span class="fr">La représentation des rôles de genre dans les teen movies</span></h2><p class="en">This group project focused on the visual analysis of a movie scene, examining how gender roles are represented through the classic “makeover” trope in chick flicks. We explored whether this portrayal has evolved since the 2000s, when the genre reached peak popularity.</p><p class="fr">Ce projet de groupe portait sur l’analyse visuelle d’une scène de film, afin d’étudier la manière dont les rôles de genre sont représentés à travers le trope du « makeover », très présent dans les chick flicks.</p><p class="fr">Nous avons cherché à voir si cette représentation avait évolué depuis les années 2000, période où ce genre cinématographique était particulièrement populaire.</p></div><div class="med"><img class="z" src="img/dr01.jpg" width="1600" height="1132" alt="Research poster: the makeover scene in Do Revenge" loading="lazy"></div></div></article><article class="proj"><div class="cols s"><div class="txt"><h2><span class="en">Social media strategy: Crafted to the Second</span><span class="fr">Stratégie social media : Crafted to the Second</span></h2><p class="en">As a group we had one month to build an entire social media strategy from scratch, moving from identifying the opportunity to shaping the concept and outlining how it could unfold across platforms. Our idea connected the precision of gastronomy with the precision of watchmaking, using Florence’s cultural identity as the bridge between craft, time and experience.</p><p class="en">We presented to Daniela Di Luca, managing director at Timex Group, and were selected as the project with the strongest real-world applicability.</p><p class="fr">Avec mon groupe, nous avions un mois pour construire une stratégie complète pour les réseaux sociaux, en partant de zéro : identification de l’opportunité, développement du concept, puis réflexion sur son déploiement sur différentes plateformes. Notre idée a été de créer un lien entre la précision de la gastronomie et celle de l’horlogerie, en s’appuyant sur l’identité culturelle de Florence comme point de rencontre entre savoir-faire, temps et expérience.</p><p class="fr">Nous avons présenté notre projet à Daniela Di Luca, directrice générale de Timex Group, et avons été sélectionnés comme le projet ayant la plus forte faisabilité dans le monde réel.</p></div><div class="med"><div class="car" data-n="41"><div class="rail" tabindex="0" aria-label="Crafted to the Second, Ferragamo"><figure><img class="z" src="img/fe01.jpg" width="1600" height="901" alt="Crafted to the Second, Ferragamo, 1/41" loading="lazy"></figure><figure><img class="z" src="img/fe02.jpg" width="1600" height="903" alt="Crafted to the Second, Ferragamo, 2/41" loading="lazy"></figure><figure><img class="z" src="img/fe03.jpg" width="1600" height="902" alt="Crafted to the Second, Ferragamo, 3/41" loading="lazy"></figure><figure><img class="z" src="img/fe04.jpg" width="1600" height="902" alt="Crafted to the Second, Ferragamo, 4/41" loading="lazy"></figure><figure><img class="z" src="img/fe05.jpg" width="1600" height="901" alt="Crafted to the Second, Ferragamo, 5/41" loading="lazy"></figure><figure><img class="z" src="img/fe06.jpg" width="1600" height="900" alt="Crafted to the Second, Ferragamo, 6/41" loading="lazy"></figure><figure><img class="z" src="img/fe07.jpg" width="1600" height="901" alt="Crafted to the Second, Ferragamo, 7/41" loading="lazy"></figure><figure><img class="z" src="img/fe08.jpg" width="1600" height="901" alt="Crafted to the Second, Ferragamo, 8/41" loading="lazy"></figure><figure><img class="z" src="img/fe09.jpg" width="1600" height="901" alt="Crafted to the Second, Ferragamo, 9/41" loading="lazy"></figure><figure><img class="z" src="img/fe10.jpg" width="1600" height="902" alt="Crafted to the Second, Ferragamo, 10/41" loading="lazy"></figure><figure><img class="z" src="img/fe11.jpg" width="1600" height="899" alt="Crafted to the Second, Ferragamo, 11/41" loading="lazy"></figure><figure><img class="z" src="img/fe12.jpg" width="1600" height="899" alt="Crafted to the Second, Ferragamo, 12/41" loading="lazy"></figure><figure><img class="z" src="img/fe13.jpg" width="1600" height="901" alt="Crafted to the Second, Ferragamo, 13/41" loading="lazy"></figure><figure><img class="z" src="img/fe14.jpg" width="1600" height="899" alt="Crafted to the Second, Ferragamo, 14/41" loading="lazy"></figure><figure><img class="z" src="img/fe15.jpg" width="1600" height="901" alt="Crafted to the Second, Ferragamo, 15/41" loading="lazy"></figure><figure><img class="z" src="img/fe16.jpg" width="1600" height="902" alt="Crafted to the Second, Ferragamo, 16/41" loading="lazy"></figure><figure><img class="z" src="img/fe17.jpg" width="1600" height="899" alt="Crafted to the Second, Ferragamo, 17/41" loading="lazy"></figure><figure><img class="z" src="img/fe18.jpg" width="1600" height="898" alt="Crafted to the Second, Ferragamo, 18/41" loading="lazy"></figure><figure><img class="z" src="img/fe19.jpg" width="1600" height="900" alt="Crafted to the Second, Ferragamo, 19/41" loading="lazy"></figure><figure><img class="z" src="img/fe20.jpg" width="1600" height="900" alt="Crafted to the Second, Ferragamo, 20/41" loading="lazy"></figure><figure><img class="z" src="img/fe21.jpg" width="1600" height="901" alt="Crafted to the Second, Ferragamo, 21/41" loading="lazy"></figure><figure><img class="z" src="img/fe22.jpg" width="1600" height="901" alt="Crafted to the Second, Ferragamo, 22/41" loading="lazy"></figure><figure><img class="z" src="img/fe23.jpg" width="1600" height="901" alt="Crafted to the Second, Ferragamo, 23/41" loading="lazy"></figure><figure><img class="z" src="img/fe24.jpg" width="1600" height="901" alt="Crafted to the Second, Ferragamo, 24/41" loading="lazy"></figure><figure><img class="z" src="img/fe25.jpg" width="1600" height="900" alt="Crafted to the Second, Ferragamo, 25/41" loading="lazy"></figure><figure><img class="z" src="img/fe26.jpg" width="1600" height="901" alt="Crafted to the Second, Ferragamo, 26/41" loading="lazy"></figure><figure><img class="z" src="img/fe27.jpg" width="1600" height="900" alt="Crafted to the Second, Ferragamo, 27/41" loading="lazy"></figure><figure><img class="z" src="img/fe28.jpg" width="1600" height="902" alt="Crafted to the Second, Ferragamo, 28/41" loading="lazy"></figure><figure><img class="z" src="img/fe29.jpg" width="1600" height="899" alt="Crafted to the Second, Ferragamo, 29/41" loading="lazy"></figure><figure><img class="z" src="img/fe30.jpg" width="1600" height="902" alt="Crafted to the Second, Ferragamo, 30/41" loading="lazy"></figure><figure><img class="z" src="img/fe31.jpg" width="1600" height="901" alt="Crafted to the Second, Ferragamo, 31/41" loading="lazy"></figure><figure><img class="z" src="img/fe32.jpg" width="1600" height="902" alt="Crafted to the Second, Ferragamo, 32/41" loading="lazy"></figure><figure><img class="z" src="img/fe33.jpg" width="1600" height="901" alt="Crafted to the Second, Ferragamo, 33/41" loading="lazy"></figure><figure><img class="z" src="img/fe34.jpg" width="1600" height="900" alt="Crafted to the Second, Ferragamo, 34/41" loading="lazy"></figure><figure><img class="z" src="img/fe35.jpg" width="1600" height="900" alt="Crafted to the Second, Ferragamo, 35/41" loading="lazy"></figure><figure><img class="z" src="img/fe36.jpg" width="1600" height="901" alt="Crafted to the Second, Ferragamo, 36/41" loading="lazy"></figure><figure><img class="z" src="img/fe37.jpg" width="1600" height="900" alt="Crafted to the Second, Ferragamo, 37/41" loading="lazy"></figure><figure><img class="z" src="img/fe38.jpg" width="1600" height="901" alt="Crafted to the Second, Ferragamo, 38/41" loading="lazy"></figure><figure><img class="z" src="img/fe39.jpg" width="1600" height="902" alt="Crafted to the Second, Ferragamo, 39/41" loading="lazy"></figure><figure><img class="z" src="img/fe40.jpg" width="1600" height="900" alt="Crafted to the Second, Ferragamo, 40/41" loading="lazy"></figure><figure><img class="z" src="img/fe41.jpg" width="1600" height="901" alt="Crafted to the Second, Ferragamo, 41/41" loading="lazy"></figure></div><div class="ctl"><button type="button" class="pv" aria-label="Previous">&larr;</button><span class="ct">1 / 41</span><button type="button" class="nx" aria-label="Next">&rarr;</button></div></div></div></div></article><article class="proj"><div class="cols s"><div class="txt"><h2><span class="en">How pop stars-founded brands reshaped the beauty market</span><span class="fr">Comment les marques de pop stars ont transformé le marché de la beauté</span></h2><p class="en">This group essay examines how musician-led beauty brands are reshaping the contemporary beauty industry. Focusing on figures such as Rihanna, Selena Gomez, and Harry Styles, it explores how these brands move beyond traditional advertising and retail models by using social media, direct audience engagement, and personal identity as market tools. Through the concept of performativity, the essay analyzes how they do not simply respond to beauty trends, but actively create new definitions of beauty, community, and consumer desire.</p><p class="fr">Cet essai analyse la manière dont les marques de beauté lancées par des musiciens redéfinissent l’industrie contemporaine de la beauté. À travers des figures comme Rihanna, Selena Gomez et Harry Styles, il explore comment ces marques dépassent les modèles traditionnels de publicité et de distribution en utilisant les réseaux sociaux, l’engagement direct avec leur audience et l’identité personnelle comme outils de marché.</p><p class="fr">En s’appuyant sur le concept de performativité, l’essai montre que ces marques ne se contentent pas de répondre aux tendances beauté : elles contribuent activement à créer de nouvelles définitions de la beauté, de la communauté et du désir consommateur.</p></div><div class="med"><div class="car" data-n="6"><div class="rail" tabindex="0" aria-label="Pop stars-founded beauty brands"><figure><img class="z" src="img/ps01.jpg" width="1600" height="901" alt="Pop stars-founded beauty brands, 1/6" loading="lazy"></figure><figure><img class="z" src="img/ps02.jpg" width="1600" height="899" alt="Pop stars-founded beauty brands, 2/6" loading="lazy"></figure><figure><img class="z" src="img/ps03.jpg" width="1600" height="901" alt="Pop stars-founded beauty brands, 3/6" loading="lazy"></figure><figure><img class="z" src="img/ps04.jpg" width="1600" height="902" alt="Pop stars-founded beauty brands, 4/6" loading="lazy"></figure><figure><img class="z" src="img/ps05.jpg" width="1600" height="901" alt="Pop stars-founded beauty brands, 5/6" loading="lazy"></figure><figure><img class="z" src="img/ps06.jpg" width="1600" height="900" alt="Pop stars-founded beauty brands, 6/6" loading="lazy"></figure></div><div class="ctl"><button type="button" class="pv" aria-label="Previous">&larr;</button><span class="ct">1 / 6</span><button type="button" class="nx" aria-label="Next">&rarr;</button></div></div></div></div></article><article class="proj"><div class="cols s"><div class="txt"><h2><span class="en">Digital campaign analysis: Alaïa</span><span class="fr">Analyse de campagne digitale : Alaïa</span></h2><p class="en">In this group project we analysed a recent digital campaign and how it fits the brand’s DNA, visual identity and overall storytelling.</p><p class="fr">Dans ce projet de groupe, nous avons analysé une campagne digitale récente afin d’étudier son alignement avec l’ADN de la marque, son identité visuelle et sa stratégie narrative globale.</p></div><div class="med"><div class="car" data-n="11"><div class="rail" tabindex="0" aria-label="Alaïa"><figure><img class="z" src="img/al01.jpg" width="1600" height="900" alt="Alaïa, 1/11" loading="lazy"></figure><figure><img class="z" src="img/al02.jpg" width="1600" height="899" alt="Alaïa, 2/11" loading="lazy"></figure><figure><img class="z" src="img/al03.jpg" width="1600" height="899" alt="Alaïa, 3/11" loading="lazy"></figure><figure><img class="z" src="img/al04.jpg" width="1600" height="899" alt="Alaïa, 4/11" loading="lazy"></figure><figure><img class="z" src="img/al05.jpg" width="1600" height="901" alt="Alaïa, 5/11" loading="lazy"></figure><figure><img class="z" src="img/al06.jpg" width="1600" height="898" alt="Alaïa, 6/11" loading="lazy"></figure><figure><img class="z" src="img/al07.jpg" width="1600" height="899" alt="Alaïa, 7/11" loading="lazy"></figure><figure><img class="z" src="img/al08.jpg" width="1600" height="899" alt="Alaïa, 8/11" loading="lazy"></figure><figure><img class="z" src="img/al09.jpg" width="1600" height="899" alt="Alaïa, 9/11" loading="lazy"></figure><figure><img class="z" src="img/al10.jpg" width="1600" height="897" alt="Alaïa, 10/11" loading="lazy"></figure><figure><img class="z" src="img/al11.jpg" width="1600" height="900" alt="Alaïa, 11/11" loading="lazy"></figure></div><div class="ctl"><button type="button" class="pv" aria-label="Previous">&larr;</button><span class="ct">1 / 11</span><button type="button" class="nx" aria-label="Next">&rarr;</button></div></div></div></div></article><article class="proj"><div class="cols s"><div class="txt"><h2><span class="en">Omnichannel experience in Lugano</span><span class="fr">Expérience omnicanale à Lugano</span></h2><p class="en">Research and benchmark of the omnichannel experience in Lugano, Switzerland, with a specific focus on Bally and Zegna.</p><p class="en">Through field research, competitive benchmarking, and a LEGO Serious Play session, we developed strategic recommendations for Bally and Zegna to optimize their omnichannel experience and strengthen the connection between physical retail, digital touchpoints, and customer engagement.</p><p class="fr">Recherche et benchmark de l’expérience omnicanale à Lugano, en Suisse, avec un focus spécifique sur Bally et Zegna.</p><p class="fr">À travers une recherche terrain, une veille concurrentielle et une session LEGO Serious Play, nous avons développé des recommandations stratégiques pour Bally et Zegna afin d’optimiser leur expérience omnicanale et de renforcer le lien entre retail physique, points de contact digitaux et engagement client.</p></div><div class="med"><div class="car" data-n="20"><div class="rail" tabindex="0" aria-label="Omnichannel experience in Lugano"><figure><img class="z" src="img/om01.jpg" width="1600" height="900" alt="Omnichannel experience in Lugano, 1/20" loading="lazy"></figure><figure><img class="z" src="img/om02.jpg" width="1600" height="900" alt="Omnichannel experience in Lugano, 2/20" loading="lazy"></figure><figure><img class="z" src="img/om03.jpg" width="1600" height="900" alt="Omnichannel experience in Lugano, 3/20" loading="lazy"></figure><figure><img class="z" src="img/om04.jpg" width="1600" height="899" alt="Omnichannel experience in Lugano, 4/20" loading="lazy"></figure><figure><img class="z" src="img/om05.jpg" width="1600" height="901" alt="Omnichannel experience in Lugano, 5/20" loading="lazy"></figure><figure><img class="z" src="img/om06.jpg" width="1600" height="900" alt="Omnichannel experience in Lugano, 6/20" loading="lazy"></figure><figure><img class="z" src="img/om07.jpg" width="1600" height="900" alt="Omnichannel experience in Lugano, 7/20" loading="lazy"></figure><figure><img class="z" src="img/om08.jpg" width="1600" height="902" alt="Omnichannel experience in Lugano, 8/20" loading="lazy"></figure><figure><img class="z" src="img/om09.jpg" width="1600" height="900" alt="Omnichannel experience in Lugano, 9/20" loading="lazy"></figure><figure><img class="z" src="img/om10.jpg" width="1600" height="900" alt="Omnichannel experience in Lugano, 10/20" loading="lazy"></figure><figure><img class="z" src="img/om11.jpg" width="1600" height="901" alt="Omnichannel experience in Lugano, 11/20" loading="lazy"></figure><figure><img class="z" src="img/om12.jpg" width="1600" height="900" alt="Omnichannel experience in Lugano, 12/20" loading="lazy"></figure><figure><img class="z" src="img/om13.jpg" width="1600" height="899" alt="Omnichannel experience in Lugano, 13/20" loading="lazy"></figure><figure><img class="z" src="img/om14.jpg" width="1600" height="900" alt="Omnichannel experience in Lugano, 14/20" loading="lazy"></figure><figure><img class="z" src="img/om15.jpg" width="1600" height="900" alt="Omnichannel experience in Lugano, 15/20" loading="lazy"></figure><figure><img class="z" src="img/om16.jpg" width="1600" height="900" alt="Omnichannel experience in Lugano, 16/20" loading="lazy"></figure><figure><img class="z" src="img/om17.jpg" width="1600" height="901" alt="Omnichannel experience in Lugano, 17/20" loading="lazy"></figure><figure><img class="z" src="img/om18.jpg" width="1600" height="901" alt="Omnichannel experience in Lugano, 18/20" loading="lazy"></figure><figure><img class="z" src="img/om19.jpg" width="1600" height="901" alt="Omnichannel experience in Lugano, 19/20" loading="lazy"></figure><figure><img class="z" src="img/om20.jpg" width="1600" height="900" alt="Omnichannel experience in Lugano, 20/20" loading="lazy"></figure></div><div class="ctl"><button type="button" class="pv" aria-label="Previous">&larr;</button><span class="ct">1 / 20</span><button type="button" class="nx" aria-label="Next">&rarr;</button></div></div></div></div></article></div>
+<a class="next" href="#jewellery" style="--nbg:var(--forest);--nfg:var(--pink)"><small><span class="en">Next</span><span class="fr">Suite</span></small><span class="en">Jewellery Design</span><span class="fr">Bijoux</span> &rarr;</a>
+</section>
+<section class="view" id="v-jewellery" style="--bg:var(--forest);--fg:var(--pink);--acc:var(--pink)">
+<div class="bar"><span class="l"><a href="#home">Home</a></span><span class="here"><span class="en">Jewellery Design</span><span class="fr">Bijoux</span></span><span class="r"><button type="button" class="lang" aria-label="Changer de langue / Switch language"><span class="en">FR</span><span class="fr">EN</span></button><a href="#contacts">Contact</a></span></div>
+<header class="hero"><span class="num">04</span><h1><span class="en">Jewellery Design</span><span class="fr">Bijoux</span></h1></header>
+<div class="wrap">
+<article class="proj"><div class="cols">
+<div class="txt"><h2>Branding</h2>
+<div class="ph band"><span><span class="en">Missing: branding text</span><span class="fr">Manquant : texte du branding</span></span></div>
+</div>
+<div class="duo"><div class="ph "><span><span class="en">Missing: branding visuals</span><span class="fr">Manquant : visuels du branding</span></span></div><div class="ph "><span><span class="en">Missing: branding visuals</span><span class="fr">Manquant : visuels du branding</span></span></div></div>
+</div></article>
+<article class="proj"><div class="cols">
+<div class="txt"><h2><span class="en">Jewellery</span><span class="fr">Bijoux</span></h2>
+<p class="en">I make rings using the lost-wax technique. I also took an extracurricular jewellery course for a trimester, where I learned different metalworking techniques and created several pieces by hand.</p><p class="fr">Je fais des bagues avec la technique de la cire perdue. J’ai également suivi un cours extrascolaire de bijouterie pendant un trimestre, qui m’a permis d’apprendre différentes techniques et de créer plusieurs pièces à la main.</p>
+</div>
+<div class="duo"><div class="solo"><img class="z" src="img/jw01.jpg" width="1254" height="1254" alt="Silver ring, lost-wax casting" loading="lazy"></div><div class="solo"><img class="z" src="img/jw02.jpg" width="1254" height="1254" alt="Silver spiral ring, lost-wax casting" loading="lazy"></div><div class="solo"><img class="z" src="img/jw03.jpg" width="1096" height="926" alt="Silver band ring, lost-wax casting" loading="lazy"></div><div class="ph "><span><span class="en">Missing: other ring photos</span><span class="fr">Manquant : photos des autres bagues</span></span></div></div>
+</div></article></div>
+<a class="next" href="#skills" style="--nbg:var(--paper);--nfg:var(--blue)"><small><span class="en">Next</span><span class="fr">Suite</span></small><span class="en">Hard skills</span><span class="fr">Hard skills</span> &rarr;</a>
+</section>
+<section class="view" id="v-skills" style="--bg:var(--paper);--fg:var(--blue);--acc:var(--paper)">
+<div class="bar"><span class="l"><a href="#home">Home</a></span><span class="here"><span class="en">Hard skills</span><span class="fr">Hard skills</span></span><span class="r"><button type="button" class="lang" aria-label="Changer de langue / Switch language"><span class="en">FR</span><span class="fr">EN</span></button><a href="#contacts">Contact</a></span></div>
+<header class="hero"><span class="num">05</span><h1><span class="en">Hard skills</span><span class="fr">Hard skills</span></h1></header>
+<div class="wrap"><div class="mosaic"><article class="sk" style="--ar:4.300"><div class="tile" style="flex-grow:2.031;--c:var(--pink);--k:var(--red)"><h2>Illustrator</h2><p><span class="en">Drawing · In The Zone</span><span class="fr">Dessin · In The Zone</span></p></div><img class="z" style="flex-grow:2.269" src="img/iz06.jpg" width="1500" height="661" alt="" loading="lazy"></article><article class="sk" style="--ar:7.405"><img class="z fit" style="flex-grow:1.415" src="img/it01.jpg" width="1500" height="1060" alt="" loading="lazy"><img class="z fit" style="flex-grow:1.473" src="img/it02.jpg" width="1500" height="1018" alt="" loading="lazy"><img class="z fit" style="flex-grow:1.461" src="img/it03.jpg" width="1470" height="1006" alt="" loading="lazy"><img class="z fit" style="flex-grow:1.455" src="img/it04.jpg" width="1500" height="1031" alt="" loading="lazy"><div class="tile" style="flex-grow:1.600;--c:var(--red);--k:var(--pink)"><h2>Illustrator</h2><p><span class="en">Technical drawing · Inside Out, Winter Sports AW22-23</span><span class="fr">Dessin technique · Inside Out, Winter Sports AW22-23</span></p></div></article><article class="sk" style="--ar:4.525"><div class="tile" style="flex-grow:1.600;--c:var(--lime);--k:var(--forest)"><h2><span class="en">3D printing</span><span class="fr">Impression 3D</span></h2><p><span class="en">Hands, oversized pink phone, 3D model, earring</span><span class="fr">Mains, téléphone rose géant, modèle 3D, boucle d’oreille</span></p></div><img class="z" style="flex-grow:0.726" src="img/sk01.jpg" width="848" height="1168" alt="" loading="lazy"><img class="z" style="flex-grow:0.740" src="img/sk02.jpg" width="716" height="968" alt="" loading="lazy"><img class="z" style="flex-grow:0.819" src="img/sk03.jpg" width="652" height="796" alt="" loading="lazy"><img class="z" style="flex-grow:0.640" src="img/iz05.jpg" width="960" height="1500" alt="" loading="lazy"></article><article class="sk" style="--ar:4.300"><div class="ph" style="flex-grow:2.4"><span><span class="en">Missing: B-Wear videos</span><span class="fr">Manquant : vidéos B-Wear</span></span></div><div class="tile" style="flex-grow:1.900;--c:var(--blue);--k:var(--lime)"><h2>Figma</h2><p><span class="en">B-Wear app · UX/UI design</span><span class="fr">Application B-Wear · design UX/UI</span></p></div></article><article class="sk" style="--ar:5.401"><div class="tile" style="flex-grow:1.600;--c:var(--forest);--k:var(--pink)"><h2><span class="en">Machine knitting</span><span class="fr">Tricot machine</span></h2><p><span class="en">Collection, pre-collection and In The Zone</span><span class="fr">Collection, pré-collection et In The Zone</span></p></div><img class="z" style="flex-grow:0.800" src="img/co03.jpg" width="1200" height="1500" alt="" loading="lazy"><img class="z" style="flex-grow:0.800" src="img/co05.jpg" width="1200" height="1500" alt="" loading="lazy"><img class="z" style="flex-grow:0.746" src="img/pc02.jpg" width="1119" height="1500" alt="" loading="lazy"><img class="z" style="flex-grow:1.455" src="img/iz02.jpg" width="1496" height="1028" alt="" loading="lazy"></article><article class="sk" style="--ar:4.300"><img class="z" style="flex-grow:0.800" src="img/co04.jpg" width="1200" height="1500" alt="" loading="lazy"><div class="tile" style="flex-grow:3.500;--c:var(--paper);--k:var(--blue)"><h2><span class="en">Latex textures</span><span class="fr">Textures en latex</span></h2><p><span class="en">“Like a Shadow in my Sheets”</span><span class="fr">« Comme une ombre dans mes draps »</span></p></div></article><article class="sk" style="--ar:4.300"><div class="tile" style="flex-grow:1.955;--c:var(--pink);--k:var(--red)"><h2><span class="en">Sewing</span><span class="fr">Couture</span></h2><p><span class="en">“Like a Shadow in my Sheets”</span><span class="fr">« Comme une ombre dans mes draps »</span></p></div><img class="z" style="flex-grow:0.800" src="img/co07.jpg" width="1200" height="1500" alt="" loading="lazy"><img class="z" style="flex-grow:0.800" src="img/co02.jpg" width="1200" height="1500" alt="" loading="lazy"><img class="z" style="flex-grow:0.745" src="img/pc01.jpg" width="1117" height="1500" alt="" loading="lazy"></article><article class="sk" style="--ar:4.450"><img class="z" style="flex-grow:0.800" src="img/co01.jpg" width="1200" height="1500" alt="" loading="lazy"><img class="z" style="flex-grow:0.800" src="img/co05.jpg" width="1200" height="1500" alt="" loading="lazy"><img class="z" style="flex-grow:1.250" src="img/iz01.jpg" width="1110" height="888" alt="" loading="lazy"><div class="tile" style="flex-grow:1.600;--c:var(--red);--k:var(--pink)"><h2><span class="en">Art direction &amp; set design</span><span class="fr">Direction artistique &amp; set design</span></h2><p><span class="en">Styling, photoshoot, set</span><span class="fr">Styling, shooting, décor</span></p></div></article><article class="sk" style="--ar:4.300"><div class="tile" style="flex-grow:2.191;--c:var(--lime);--k:var(--forest)"><h2>Procreate</h2><p><span class="en">Posters</span><span class="fr">Affiches</span></p></div><img class="z" style="flex-grow:0.707" src="img/po03.jpg" width="1060" height="1500" alt="" loading="lazy"><img class="z" style="flex-grow:0.703" src="img/po04.jpg" width="1054" height="1500" alt="" loading="lazy"><img class="z" style="flex-grow:0.700" src="img/po05.jpg" width="1050" height="1500" alt="" loading="lazy"></article><article class="sk" style="--ar:4.784"><img class="z fit" style="flex-grow:1.000" src="img/jw01.jpg" width="1254" height="1254" alt="" loading="lazy"><img class="z fit" style="flex-grow:1.000" src="img/jw02.jpg" width="1254" height="1254" alt="" loading="lazy"><img class="z fit" style="flex-grow:1.184" src="img/jw03.jpg" width="1096" height="926" alt="" loading="lazy"><div class="tile" style="flex-grow:1.600;--c:var(--blue);--k:var(--lime)"><h2><span class="en">Lost-wax casting</span><span class="fr">Cire perdue</span></h2><p><span class="en">Silver rings</span><span class="fr">Bagues en argent</span></p></div></article><article class="sk" style="--ar:4.300"><div class="tile" style="flex-grow:2.100;--c:var(--forest);--k:var(--pink)"><h2><span class="en">Other tools</span><span class="fr">Autres outils</span></h2><p>Photoshop · InDesign · Premiere Pro · CapCut · Canva</p></div><div class="ph" style="flex-grow:2.2"><span><span class="en">Missing: examples for these tools</span><span class="fr">Manquant : exemples pour ces outils</span></span></div></article></div></div>
+<a class="next" href="#personal" style="--nbg:var(--blue);--nfg:var(--lime)"><small><span class="en">Next</span><span class="fr">Suite</span></small><span class="en">Personal Projects</span><span class="fr">Projets personnels</span> &rarr;</a>
+</section>
+<section class="view" id="v-personal" style="--bg:var(--blue);--fg:var(--lime);--acc:var(--sky)">
+<div class="bar"><span class="l"><a href="#home">Home</a></span><span class="here"><span class="en">Personal Projects</span><span class="fr">Projets personnels</span></span><span class="r"><button type="button" class="lang" aria-label="Changer de langue / Switch language"><span class="en">FR</span><span class="fr">EN</span></button><a href="#contacts">Contact</a></span></div>
+<header class="hero"><span class="num">06</span><h1><span class="en">Personal Projects</span><span class="fr">Projets personnels</span></h1></header>
+<div class="wrap">
+<article class="proj"><div class="cols">
+<div class="txt"><h2><span class="en">Objects</span><span class="fr">Objets</span></h2>
+<p class="en">I love to try out different techniques to play with interior design items, whether it’s gluing endless sequins on a papier-mâché shark structure, making a lamp more fun with yarn, or using my drawings to decorate my place.</p><p class="fr">J’aime expérimenter différentes techniques pour détourner et personnaliser des objets de décoration intérieure, que ce soit en collant un nombre infini de sequins sur une structure de requin en papier mâché, en rendant une lampe plus ludique avec de la laine, ou en utilisant mes dessins pour décorer mon intérieur.</p>
+</div>
+<div class="duo"><figure><img class="z" src="img/pp01.jpg" width="1086" height="1448" alt="Disco shark" loading="lazy"><figcaption><span class="en">2026, Discoshark – cardboard, papier-mâché and mirrors</span><span class="fr">2026, Discoshark – carton, papier mâché et miroirs</span></figcaption></figure>
+<figure><img class="z" src="img/pp02.jpg" width="499" height="521" alt="Yarn lampshade" loading="lazy"><figcaption><span class="en">2026, lampshade – yarn</span><span class="fr">2026, abat-jour – laine</span></figcaption></figure></div>
+</div></article>
+<article class="proj"><div class="cols">
+<div class="txt"><h2><span class="en">Posters</span><span class="fr">Affiches</span></h2>
+<p class="en">I love creating posters for meaningful moments in my friends’ lives, because visual objects help me express complete ideas. Since I make them as gifts shaped around their tastes, each poster lets me try a new style, push my own aesthetics, and learn new techniques.</p><p class="fr">J’adore créer des affiches pour les moments importants de la vie de mes amis, parce que les objets visuels m’aident à exprimer des idées complètes. Comme je les fais en cadeau en les adaptant à leurs goûts, chaque affiche me permet d’essayer un nouveau style, de pousser mon esthétique et d’apprendre de nouvelles techniques.</p>
+<p class="cap"><span class="en">2023 – 2026, Posters – Procreate and Illustrator</span><span class="fr">2023 – 2026, affiches – Procreate et Illustrator</span></p>
+</div>
+<div class="grid g3"><img class="z" src="img/po01.jpg" width="1057" height="1500" alt="Poster" loading="lazy"><img class="z" src="img/po06.jpg" width="1055" height="1491" alt="Poster" loading="lazy"><img class="z" src="img/po02.jpg" width="1054" height="1492" alt="Poster" loading="lazy"><img class="z" src="img/po03.jpg" width="1060" height="1500" alt="Poster" loading="lazy"><img class="z" src="img/po04.jpg" width="1054" height="1500" alt="Poster" loading="lazy"><img class="z" src="img/po05.jpg" width="1050" height="1500" alt="Poster" loading="lazy"></div>
+</div></article></div>
+<a class="next" href="#contacts" style="--nbg:var(--ink2);--nfg:var(--paper)"><small><span class="en">Next</span><span class="fr">Suite</span></small><span class="en">Contacts</span><span class="fr">Contacts</span> &rarr;</a>
+</section>
+<section class="view" id="v-contacts" style="--bg:var(--ink2);--fg:var(--paper);--acc:var(--paper)">
+<div class="bar"><span class="l"><a href="#home">Home</a></span><span class="here"><span class="en">Contacts</span><span class="fr">Contacts</span></span><span class="r"><button type="button" class="lang" aria-label="Changer de langue / Switch language"><span class="en">FR</span><span class="fr">EN</span></button><a href="#contacts">Contact</a></span></div>
+<header class="hero"><span class="num">07</span><h1><span class="en">Contacts</span><span class="fr">Contacts</span></h1></header>
+<div class="wrap">
+<div class="links">
+<a href="cv.pdf" target="_blank" rel="noopener">cv<small>PDF</small></a>
+<a href="https://www.linkedin.com/in/jessica-sage-0b004b201" target="_blank" rel="noopener">linkedin</a>
+<a href="mailto:jessica@sage.li">mail<small>jessica@sage.li</small></a>
+<a href="tel:+41786579233"><span class="en">phone</span><span class="fr">téléphone</span><small>+41 78 657 92 33</small></a>
+</div></div>
+<a class="next" href="#about" style="--nbg:var(--pink);--nfg:var(--red)"><small><span class="en">Next</span><span class="fr">Suite</span></small><span class="en">About</span><span class="fr">À propos</span> &rarr;</a>
+</section>
+<div class="lb" id="lb" role="dialog" aria-label="Image"><button type="button" aria-label="Close">&times;</button><img alt=""></div>
+<script>
+(function () {
+  var root = document.documentElement;
+  var views = [].slice.call(document.querySelectorAll('.view'));
+
+  // language
+  function setLang(l) {
+    root.setAttribute('data-lang', l);
+    root.lang = l;
+    try { localStorage.setItem('js-portfolio-lang', l); } catch (e) {}
+  }
+  try {
+    var saved = localStorage.getItem('js-portfolio-lang');
+    if (saved === 'fr' || saved === 'en') setLang(saved);
+  } catch (e) {}
+  [].forEach.call(document.querySelectorAll('.lang'), function (b) {
+    b.addEventListener('click', function () {
+      setLang(root.getAttribute('data-lang') === 'en' ? 'fr' : 'en');
+    });
+  });
+
+  // views
+  function route() {
+    var id = 'v-' + (location.hash.replace('#', '') || 'home');
+    var target = document.getElementById(id) || document.getElementById('v-home');
+    views.forEach(function (v) { v.classList.toggle('on', v === target); });
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', route);
+  route();
+
+  // hamburger under Home: every category, with the open page's sub-categories nested under it
+  var subs = [];
+  var cats = [].map.call(document.querySelectorAll('.panel'), function (p) {
+    return { id: p.getAttribute('href').slice(1), label: p.querySelector('.lab').innerHTML, style: p.getAttribute('style') };
+  });
+  views.forEach(function (v) {
+    var left = v.querySelector('.bar .l');
+    if (!left) return;
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'burger';
+    btn.setAttribute('aria-label', 'Menu'); btn.setAttribute('aria-expanded', 'false');
+    btn.innerHTML = '<i></i><i></i><i></i>';
+    var menu = document.createElement('nav'); menu.className = 'sub';
+    function close() { menu.classList.remove('on'); btn.setAttribute('aria-expanded', 'false'); }
+    cats.forEach(function (c) {
+      var target = document.getElementById('v-' + c.id);
+      var grp = document.createElement('div'); grp.className = 'grp';
+      var a = document.createElement('a');
+      a.href = '#' + c.id; a.innerHTML = c.label; a.setAttribute('style', c.style);
+      if (target === v) a.className = 'cur';
+      grp.appendChild(a);
+      var kids = document.createElement('div'); kids.className = 'kids';
+      var seen = {};
+      [].forEach.call(target.querySelectorAll('.proj h2, .sk .tile h2'), function (h) {
+        var kind = c.id === 'fashion' ? h.parentNode.querySelector('.kind') : null;
+        var key = h.textContent + (kind ? kind.textContent : '');
+        if (seen[key]) return; seen[key] = 1;
+        var s = document.createElement('button'); s.type = 'button';
+        s.innerHTML = h.innerHTML + (kind ? ' · ' + kind.innerHTML : '');
+        s.addEventListener('click', function () {
+          close();
+          var el = h.closest('.proj, .sk') || h;
+          if (target === v) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+          location.hash = c.id;
+          setTimeout(function () { el.scrollIntoView({ block: 'start' }); }, 80);
+        });
+        kids.appendChild(s);
+      });
+      if (kids.children.length) grp.appendChild(kids);
+      menu.appendChild(grp);
+    });
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = menu.classList.toggle('on');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    left.appendChild(btn);
+    v.querySelector('.bar').appendChild(menu);
+    subs.push(close);
+  });
+  document.addEventListener('click', function (e) {
+    if (!(e.target.closest && e.target.closest('.sub button'))) subs.forEach(function (c) { c(); });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') subs.forEach(function (c) { c(); });
+  });
+  window.addEventListener('hashchange', function () { subs.forEach(function (c) { c(); }); });
+
+  // carousels
+  [].forEach.call(document.querySelectorAll('.car'), function (c) {
+    var rail = c.querySelector('.rail'), n = +c.dataset.n, ct = c.querySelector('.ct');
+    function idx() { return Math.round(rail.scrollLeft / rail.clientWidth); }
+    function go(i) {
+      i = (i + n) % n;
+      rail.scrollTo({ left: i * rail.clientWidth, behavior: 'smooth' });
+    }
+    c.querySelector('.pv').addEventListener('click', function () { go(idx() - 1); });
+    c.querySelector('.nx').addEventListener('click', function () { go(idx() + 1); });
+    rail.addEventListener('scroll', function () { ct.textContent = (idx() + 1) + ' / ' + n; });
+    rail.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(idx() + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx() - 1); }
+    });
+  });
+
+  // lightbox
+  var lb = document.getElementById('lb'), lbImg = lb.querySelector('img');
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (t.classList && t.classList.contains('z')) {
+      lbImg.src = t.currentSrc || t.src;
+      lbImg.alt = t.alt;
+      lb.classList.add('on');
+    } else if (lb.classList.contains('on')) {
+      lb.classList.remove('on');
+    }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') lb.classList.remove('on');
+  });
+})();
+
+</script>
+</body>
+</html>
